@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --biru-gelap: #001f3f;
+    --biru-utama: #003366;
+    --putih: #ffffff;
+    --emas: #ffcc00;
+    --perak: #e0e0e0;
+    --perunggu: #cd7f32;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f4f7f9;
+}
+
+/* --- CSS KHUSUS HEADER & NAVIGASI --- */
+
+/* =========================================
+   1. CSS KHUSUS HEADER & MENU NAVIGASI 
+   (Taruh di bagian paling atas file CSS)
+   ========================================= */
+
+header {
+    background: #001f3f; /* Biru gelap profesional */
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Pastikan menu selalu di depan foto */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#logo-video { 
+    height: 50px; 
+    border-radius: 50%; 
+    object-fit: cover;
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    align-items: center; 
+}
+
+nav ul li { 
+    margin-left: 20px; 
+    position: relative; 
+}
+
+/* Mengatur tampilan teks menu agar tetap putih & rapi */
+nav ul li a {
+    text-decoration: none; 
+    color: #ffffff !important; 
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 10px 15px;
+    display: inline-block;
+    transition: all 0.4s ease;
+}
+
+/* Efek saat kursor menyentuh menu (Jadi Emas) */
+nav ul li a:hover {
+    color: #ffcc00 !important; 
+    transform: translateY(-3px); 
+}
+
+/* Garis bawah animasi warna emas */
+nav ul li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+nav ul li:hover::after {
+    width: 70%; 
+}
+
+/* Mencegah link berubah warna setelah diklik */
+nav ul li a:visited, 
+nav ul li a:active {
+    color: #ffffff !important;
+}
+
+/* =========================================
+   2. CSS GALERI ABSTRAK (GABUNG DI BAWAHNYA)
+   ========================================= */
+/* Masukkan kode .brain-gallery-container, .node, dan .size-size tadi di sini... */
+/* Hero */
+.hero-photo { position: relative; width: 100%; height: 80vh; overflow: hidden; }
+.main-img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,31,63,0.7), rgba(0,31,63,0.3)); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; }
+.hero-overlay h1 { font-family: 'Playfair Display', serif; font-size: 4rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+/* Total Summary (The Aesthetic Part) */
+.total-summary-container {
+    max-width: 1000px;
+    margin: -120px auto 40px;
+    background: var(--putih);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 20;
+    text-align: center;
+}
+.total-title h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 30px; color: var(--biru-utama); }
+.total-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+.total-item { display: flex; flex-direction: column; min-width: 160px; padding: 25px; border-radius: 15px; }
+.total-count { font-size: 3.5rem; font-weight: 800; line-height: 1; }
+.total-label { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+.total-item.gold { color: #b8860b; background: rgba(255, 204, 0, 0.1); border-bottom: 5px solid var(--emas); }
+.total-item.silver { color: #707070; background: rgba(224, 224, 224, 0.2); border-bottom: 5px solid var(--perak); }
+.total-item.bronze { color: #8b4513; background: rgba(205, 127, 50, 0.1); border-bottom: 5px solid var(--perunggu); }
+.total-item.others { color: var(--biru-utama); background: rgba(0, 51, 102, 0.05); border-bottom: 5px solid #00509d; }
+
+/* Timeline */
+.timeline-container { max-width: 1000px; margin: 20px auto 60px; padding: 0 20px; }
+.year-card { background: white; display: flex; margin-bottom: 40px; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.08); transition: 0.4s; }
+.year-card:hover { transform: translateY(-8px); }
+.side-detail { background: var(--biru-utama); color: white; writing-mode: vertical-lr; transform: rotate(180deg); padding: 20px 15px; font-weight: bold; font-size: 0.7rem; text-align: center; }
+.card-body { padding: 30px; flex-grow: 1; }
+.medal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; }
+.medal-box { display: flex; flex-direction: column; align-items: center; padding: 15px; border-radius: 12px; background: #fcfcfc; border: 1px solid #f0f0f0; }
+.medal-box .icon { font-size: 2rem; }
+.medal-box .count { font-size: 1.5rem; font-weight: 800; }
+.medal-box .label { font-size: 0.7rem; color: #888; }
+
+/* =========================================
+   7. FOOTER (UNIVERSAL)
+   ========================================= */
+/* --- FOOTER STYLING --- */
+/* --- FOOTER FINAL MANTO --- */
+.main-footer {
+    background-color: #002147;
+    color: white;
+    padding: 60px 0 20px;
+    margin-top: 80px;
+    border-top: 6px solid #d4af37; /* Garis emas tebal di atas */
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 100px; /* Jarak lebar antara kiri dan kanan */
+    padding: 0 20px;
+}
+
+.footer-section.about {
+    flex: 2;
+}
+
+.footer-section.contact-us {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Jarak antar baris kontak */
+}
+
+.footer-section h3 {
+    color: #d4af37;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.footer-logo {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: #d4af37;
+}
+
+/* Row Styling */
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+}
+
+/* Inisial Huruf Besar (G, I, W) */
+.initial-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Bulat sempurna kayak gambar */
+    font-weight: bold;
+    font-size: 1.1rem;
+    background-color: rgba(255,255,255,0.2); /* Warna dasar transparan putih */
+    transition: 0.3s;
+}
+
+/* Warna inisial saat di hover atau variasi */
+.gmail { background-color: gray; }
+.instagram { background-color: grey; }
+.whatsapp { background-color: gray; }
+
+/* Efek Link */
+.contact-row.link:hover {
+    color: #d4af37;
+    transform: translateX(10px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.footer-bottom strong {
+    color: #d4af37;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+    .contact-row {
+        justify-content: center;
+    }
+}

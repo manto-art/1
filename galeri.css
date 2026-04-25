@@ -1,0 +1,231 @@
+/* =========================================
+   1. GLOBAL SETTINGS & VARIABLES
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+    --biru-gelap: #001f3f;
+    --biru-utama: #003366;
+    --biru-muda: #00509d;
+    --putih-murni: #ffffff;
+    --emas: #ffcc00;
+    --perak: #e0e0e0;
+    --perunggu: #cd7f32;
+    --emas-gradasi: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    --emas-teks: #8a6d3b;
+    --biru-overlay: rgba(0, 51, 102, 0.7);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--putih-murni);
+    color: var(--biru-utama);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. HEADER & NAVIGATION (UNIVERSAL)
+   ========================================= */
+header {
+    background: var(--biru-gelap);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#logo-video { 
+    height: 60px; 
+    border-radius: 50%; 
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.1);
+    transition: transform 0.5s ease;
+    animation: pulseLogo 3s infinite ease-in-out;
+}
+
+@keyframes pulseLogo {
+    0%, 100% { box-shadow: 0 0 0px var(--putih-murni); }
+    50% { box-shadow: 0 0 15px var(--putih-murni); }
+}
+
+nav ul { display: flex; list-style: none; align-items: center; }
+nav ul li { margin-left: 20px; position: relative; }
+nav ul li a {
+    text-decoration: none; 
+    color: var(--putih-murni) !important; 
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 10px 15px;
+    display: inline-block;
+    transition: all 0.4s ease;
+}
+
+nav ul li a:hover { color: var(--emas) !important; transform: translateY(-3px); }
+nav ul li::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+    background: var(--emas); transition: all 0.4s ease; transform: translateX(-50%);
+}
+nav ul li:hover::after { width: 70%; }
+
+/* =========================================
+   3. HALAMAN BERANDA (INDEX)
+   ========================================= */
+
+
+/* =========================================
+   4. HALAMAN GALERI ABSTRAK
+   ========================================= */
+.brain-gallery-container { padding: 60px 20px; min-height: 100vh; background: linear-gradient(135deg, #ebf8ff 0%, #d7ebfa 60%, #fffcf5 100%); }
+.abstract-grid-container {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-auto-rows: 120px; grid-auto-flow: dense; gap: 15px; max-width: 1400px; margin: 0 auto;
+}
+.node { position: relative; padding: 6px; background: rgba(255,255,255,0.4); backdrop-filter: blur(4px); border-radius: 4px; transition: 0.4s; }
+.frame { width: 100%; height: 100%; border: 2.5px solid rgba(135,206,250,0.8); box-shadow: 0 0 12px rgba(135,206,250,0.3); overflow: hidden; background: #fff; }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+.node:hover { transform: scale(1.04); z-index: 10; }
+.node:hover .frame { border-color: var(--emas); box-shadow: 0 0 20px rgba(255, 204, 0, 0.4); }
+
+/* Ukuran Frame Gallery */
+.size-small { grid-column: span 1; grid-row: span 1; }
+.size-medium { grid-column: span 2; grid-row: span 2; }
+.size-large { grid-column: span 2; grid-row: span 3; }
+.size-wide { grid-column: span 3; grid-row: span 2; }
+.size-tall { grid-column: span 1; grid-row: span 2; }
+/* Ukuran Raksasa */
+.size-1-1-small { width: 200px; height: 200px; }
+.size-1-1-large { width: 400px; height: 400px; }
+.size-16-9 { width: 500px; height: 281px; }
+.size-9-16 { width: 300px; height: 533px; }
+
+/* =========================================
+   5. HALAMAN STRUKTUR
+   ========================================= */
+
+
+/* =========================================
+   6. HALAMAN PRESTASI
+   ========================================= */
+
+
+/* =========================================
+   7. FOOTER (UNIVERSAL)
+   ========================================= */
+/* --- FOOTER STYLING --- */
+/* --- FOOTER FINAL MANTO --- */
+.main-footer {
+    background-color: #002147;
+    color: white;
+    padding: 60px 0 20px;
+    margin-top: 80px;
+    border-top: 6px solid #d4af37; /* Garis emas tebal di atas */
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 100px; /* Jarak lebar antara kiri dan kanan */
+    padding: 0 20px;
+}
+
+.footer-section.about {
+    flex: 2;
+}
+
+.footer-section.contact-us {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Jarak antar baris kontak */
+}
+
+.footer-section h3 {
+    color: #d4af37;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.footer-logo {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: #d4af37;
+}
+
+/* Row Styling */
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+}
+
+/* Inisial Huruf Besar (G, I, W) */
+.initial-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Bulat sempurna kayak gambar */
+    font-weight: bold;
+    font-size: 1.1rem;
+    background-color: rgba(255,255,255,0.2); /* Warna dasar transparan putih */
+    transition: 0.3s;
+}
+
+/* Warna inisial saat di hover atau variasi */
+.gmail { background-color: gray; }
+.instagram { background-color: grey; }
+.whatsapp { background-color: gray; }
+
+/* Efek Link */
+.contact-row.link:hover {
+    color: #d4af37;
+    transform: translateX(10px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.footer-bottom strong {
+    color: #d4af37;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+    .contact-row {
+        justify-content: center;
+    }
+}

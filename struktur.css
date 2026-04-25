@@ -1,0 +1,362 @@
+/* Import Font Elegan */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+    --biru-utama: #003366;
+    --biru-muda: #00509d;
+    --putih-murni: #ffffff;
+    --emas-gradasi: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    --emas-teks: #8a6d3b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- CSS KHUSUS HEADER & NAVIGASI --- */
+
+/* =========================================
+   1. CSS KHUSUS HEADER & MENU NAVIGASI 
+   (Taruh di bagian paling atas file CSS)
+   ========================================= */
+
+header {
+    background: #001f3f; /* Biru gelap profesional */
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Pastikan menu selalu di depan foto */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#logo-video { 
+    height: 50px; 
+    border-radius: 50%; 
+    object-fit: cover;
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    align-items: center; 
+}
+
+nav ul li { 
+    margin-left: 20px; 
+    position: relative; 
+}
+
+/* Mengatur tampilan teks menu agar tetap putih & rapi */
+nav ul li a {
+    text-decoration: none; 
+    color: #ffffff !important; 
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 10px 15px;
+    display: inline-block;
+    transition: all 0.4s ease;
+}
+
+/* Efek saat kursor menyentuh menu (Jadi Emas) */
+nav ul li a:hover {
+    color: #ffcc00 !important; 
+    transform: translateY(-3px); 
+}
+
+/* Garis bawah animasi warna emas */
+nav ul li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+nav ul li:hover::after {
+    width: 70%; 
+}
+
+/* Mencegah link berubah warna setelah diklik */
+nav ul li a:visited, 
+nav ul li a:active {
+    color: #ffffff !important;
+}
+
+/* =========================================
+   2. CSS GALERI ABSTRAK (GABUNG DI BAWAHNYA)
+   ========================================= */
+/* Masukkan kode .brain-gallery-container, .node, dan .size-size tadi di sini... */
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--putih-murni);
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10L20 20M80 80L90 90M50 10L50 20M10 50L20 50M90 10L80 20M10 90L20 80' stroke='%23003366' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+    color: var(--biru-utama);
+}
+
+/* --- KOTAK STRUKTUR (EMAS BERKILAU) --- */
+.structure-page {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.top-structure, .mid-structure, .treasurer-structure {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+    align-items: flex-end;
+}
+
+.card {
+    background: var(--emas-gradasi);
+    background-size: 400% 400%;
+    animation: goldShimmer 8s linear infinite; /* Animasi pergerakan warna emas */
+    padding: 25px;
+    border-radius: 20px;
+    width: 280px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+@keyframes goldShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(184, 134, 11, 0.4);
+    filter: brightness(1.1); /* Sedikit bercahaya saat kursor mengarah */
+}
+
+/* Posisi Khusus Bendahara Umum agar lebih tinggi */
+.main-treasurer {
+    margin-bottom: 40px; 
+}
+
+.photo-placeholder {
+    width: 120px;
+    height: 150px;
+    background-color: rgba(255, 255, 255, 0.5);
+    margin: 0 auto 15px;
+    border-radius: 10px;
+    border: 2px dashed var(--emas-teks);
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    color: var(--emas-teks);
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.position {
+    font-weight: 700;
+    color: #5c4a1e;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* --- BAGIAN ANGGOTA (BIRU ELEGAN) --- */
+.members-section {
+    background: rgba(0, 51, 102, 0.03);
+    padding: 50px 20px;
+    border-radius: 30px;
+    margin-top: 50px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--biru-utama);
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Kolom sesuai permintaan */
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.member-card {
+    background: var(--putih-murni);
+    padding: 20px;
+    border-radius: 15px;
+    border-bottom: 4px solid var(--biru-utama);
+    transition: 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.member-card:hover {
+    background-color: var(--biru-muda); /* Berubah warna saat kursor mengarah */
+    color: var(--putih-murni);
+    transform: scale(1.05);
+}
+
+.member-card .photo-placeholder {
+    width: 100px; /* Lebar kotak foto */
+    height: 133.33px; /* Tinggi diatur agar rasio 3:4 (100 * 4 / 3) */
+    background-color: rgba(0, 51, 102, 0.1); /* Warna abu biru samar */
+    margin: 0 auto 15px; /* Tengah secara horizontal, jarak bawah 15px */
+    border-radius: 8px; /* Sudut sedikit tumpul agar elegan, bukan bulat */
+    border: 2px solid var(--biru-utama);
+    transition: 0.3s ease;
+}
+
+/* Memastikan gambar di dalamnya (jika nanti ditambahkan) mengisi kotak dengan rapi */
+.member-card .photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Gambar akan terpotong rapi memenuhi kotak tanpa gepeng */
+    border-radius: 6px;
+}
+
+.member-card:hover .photo-placeholder {
+    border-color: var(--putih-murni);
+}
+
+.class-info {
+    font-weight: bold;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* --- MOTIVASI  --- */
+.motivation-quote {
+    margin: 80px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--biru-muda);
+}
+
+/* =========================================
+   7. FOOTER (UNIVERSAL)
+   ========================================= */
+/* --- FOOTER STYLING --- */
+/* --- FOOTER FINAL MANTO --- */
+.main-footer {
+    background-color: #002147;
+    color: white;
+    padding: 60px 0 20px;
+    margin-top: 80px;
+    border-top: 6px solid #d4af37; /* Garis emas tebal di atas */
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 100px; /* Jarak lebar antara kiri dan kanan */
+    padding: 0 20px;
+}
+
+.footer-section.about {
+    flex: 2;
+}
+
+.footer-section.contact-us {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Jarak antar baris kontak */
+}
+
+.footer-section h3 {
+    color: #d4af37;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.footer-logo {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: #d4af37;
+}
+
+/* Row Styling */
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+}
+
+/* Inisial Huruf Besar (G, I, W) */
+.initial-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Bulat sempurna kayak gambar */
+    font-weight: bold;
+    font-size: 1.1rem;
+    background-color: rgba(255,255,255,0.2); /* Warna dasar transparan putih */
+    transition: 0.3s;
+}
+
+/* Warna inisial saat di hover atau variasi */
+.gmail { background-color: gray; }
+.instagram { background-color: grey; }
+.whatsapp { background-color: gray; }
+
+/* Efek Link */
+.contact-row.link:hover {
+    color: #d4af37;
+    transform: translateX(10px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.footer-bottom strong {
+    color: #d4af37;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+    .contact-row {
+        justify-content: center;
+    }
+}
